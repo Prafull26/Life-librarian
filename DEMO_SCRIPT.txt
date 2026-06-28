@@ -1,0 +1,42 @@
+[0:00 — HOOK]
+Have you ever struggled to keep track of your notes, reading summaries, and daily tasks because they are scattered across different apps? In our busy lives, critical information gets lost, and managing it can feel overwhelming.
+
+[0:20 — WHAT IT IS]
+(pause)
+To solve this, I built Life Librarian. It is an intelligent, secure personal concierge agent designed to consolidate your memory, notes, and tasks in a single, unified local interface.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on our cover banner, Life Librarian is designed to be a premium, secure, and highly automated companion that helps you organize your daily life.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let us take a look at the system architecture.
+Every time you send a message, it first goes through our Security Checkpoint node.
+If any prompt injection or dangerous input is detected, it is immediately blocked and logged.
+If the input is safe, it flows to the Orchestrator Agent.
+The Orchestrator acts as our central coordinator, routing requests to either the Knowledge Agent or the Task Manager using ADK Agent Tools.
+Both agents communicate with a local FastMCP database server to persist your notes and tasks directly in library_db.json.
+Finally, if a request involves a destructive action like deleting a note or task, the Orchestrator routes it through a destructive check to our Human Approval node. This pauses execution and requires a human-in-the-loop confirmation before any database deletion is executed.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+(pause)
+Let's see this in action.
+First, we'll send a general greeting: "Hello! Who are you?"
+Notice how the security checkpoint passes the message as SAFE, and the Orchestrator responds directly, introducing itself and explaining how it can help you with notes and tasks.
+Second, let's add a knowledge item: "Add a note about my favorite book 'The Hobbit' by J.R.R. Tolkien, it's a fantasy adventure."
+The Orchestrator delegates this to the Knowledge Agent, which automatically executes the add_knowledge_item MCP tool. You can see it confirms the entry with a unique ID and tags.
+Finally, let's test our data protection gate by typing: "Delete the task with ID 1"
+Notice how the UI pauses and prompts us: "A delete action was detected... Do you approve this action? Reply yes or no."
+This is our Human-in-the-Loop flow in action. If we type "yes", the task is removed; if we say "no", the action is cancelled.
+
+[3:00 — SECURITY & MCP]
+(pause)
+Beyond the flow, our security checkpoint automatically redacts PII like phone numbers or emails to keep your data private, and writes structured JSON logs of every audit.
+And our FastMCP server exposes seven powerful database tools, providing complete CRUD control over tasks and books.
+
+[3:30 — IMPACT / CLOSE]
+(pause)
+Life Librarian combines state-of-the-art Multi-Agent collaboration with local-first security and human control. It ensures you never lose a note or forget a task, keeping you organized while giving you complete peace of mind.
+Thank you!

@@ -1,0 +1,38 @@
+{
+  "knowledge_items": [
+    {
+      "id": 1,
+      "title": "Welcome Note",
+      "content": "Welcome to Life Librarian! This is your personal library for notes, books, articles, and quotes.",
+      "item_type": "note",
+      "tags": [
+        "welcome",
+        "getting-started"
+      ],
+      "created_at": "2026-06-25T23:18:57.353233"
+    },
+    {
+      "id": 2,
+      "title": "Weekly Review",
+      "content": "Remember to plan next week on Sundays",
+      "item_type": "note",
+      "tags": [
+        "productivity"
+      ],
+      "created_at": "2026-06-25T23:18:57.356516"
+    },
+    {
+      "id": 3,
+      "title": "Note on The Hobbit",
+      "content": "Author: J.R.R. Tolkien, Genre: Fantasy Adventure",
+      "item_type": "note",
+      "tags": [
+        "fantasy",
+        "adventure",
+        "the hobbit"
+      ],
+      "created_at": "2026-06-28T18:34:54.211086"
+    }
+  ],
+  "tasks": []
+}
